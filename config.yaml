@@ -4,10 +4,10 @@ cookie:
   name: Premedix_app
 credentials:
   usernames:
-    My Name:
-      email: sa5436@srmist.edu.in
-      name: MyName
-      password: $2b$12$hSA8qARG4Th6JG4EVAGTNu/ftuAK9cXe6YheB8PSfUYxV120dRMh2
+    Arjun:
+      email: arjungahlot@gmail.com
+      name: 'Arjun '
+      password: $2b$12$nUgC8oA5Lk7hbV.8VWG.FeqsBlqSPQmtMn2M8HhhEc4dlSVYtXj66
       preferred_lang: English
     alok:
       email: ak5655@srmist.edu.in
@@ -21,9 +21,19 @@ credentials:
       name: Demo Test
       password: $2b$12$g/1L2dM4UI4YjN5gQ1fxEuLxaK3U4PVh50rlWEjRZYvcty3ZEGRIG
       preferred_lang: English
+    my name:
+      email: sa5436@srmist.edu.in
+      name: MyName
+      password: $2b$12$hSA8qARG4Th6JG4EVAGTNu/ftuAK9cXe6YheB8PSfUYxV120dRMh2
+      preferred_lang: English
+    rakhi:
+      email: shobhitadhya@gmail.com
+      name: rakhi
+      password: $2b$12$U.0h06cQHHcEkQQNEx.il.2FSCFWqJhyQXCLlFaQdd/Ko8E8rv5Au
+      preferred_lang: English
     shobhit:
       email: sa5436@srmist.edu.in
-      logged_in: false
+      logged_in: true
       name: Shobhit Kumar
       password: $2b$12$DA7g2uPcdh8URvlhpGxqGeofYyHwaSfYA9v9DLGG.2qA2nNjHRdFC
       preferred_lang: English

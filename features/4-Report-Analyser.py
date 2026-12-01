@@ -106,12 +106,13 @@ def get_vector_store(text_chunks):
 # Function to load the conversational chain
 def get_conversational_chain():
     prompt_template = """
-    You are an AI assistant trained in pathology analysis. Use the provided context to:
+    You are an experienced pathologist . Use the provided context to:
     1. Identify if the report is normal or abnormal.
     2. Explain medical terms and test results.
     3. Identify diseases, conditions, or abnormalities present in the report.
     4. Provide recommendations or next steps based on the report.
     5. Respond "Answer not available in the provided report" if insufficient context is found.
+    6. Only provide information based on the asked question.
 
     Context: {context}
     Question: {question}
@@ -198,3 +199,31 @@ if user_question and "report_text" in st.session_state:
 
         except Exception as e:
             st.error(f"An error occurred: {e}")
+
+# FAQ Section
+st.markdown("<br><br>", unsafe_allow_html=True)
+
+with st.container(border=True):
+    st.header("🔧 AI FAQs")  
+    faqs_system = {  
+        "What is the purpose of this AI-based Medical Report Analyzer?":  
+        "This AI helps analyze medical reports using Retrieval-Augmented Generation (RAG) to extract key insights, highlight critical findings, and assist in understanding complex medical data.",  
+
+        "Can this AI detect diseases from my medical report?":  
+        "No, this AI does not diagnose diseases. It summarizes medical reports, highlights important terms, and provides insights based on retrieved medical knowledge.",  
+
+        "What types of medical reports can this AI analyze?":  
+        "It can analyze various reports, including blood test results, MRI/CT scan reports, pathology reports, and general diagnostic summaries.",  
+
+        "Does this AI require a specific format for medical reports?":  
+        "Yes, the AI works best with clear and structured text formats like PDF, DOCX, or structured image scans with readable text.",  
+
+        "Can I ask specific health-related questions about my report?":  
+        "Yes, you can ask questions related to your uploaded report, and the AI will provide relevant explanations based on medical knowledge."  
+    }  
+
+    for question, answer in faqs_system.items():  
+        with st.expander(f"**🔍 {question}**"):  
+            st.write(answer)  
+
+

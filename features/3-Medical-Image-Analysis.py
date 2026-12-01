@@ -22,14 +22,8 @@ except Exception as e:
 
 # Streamlit App Configuration
 st.warning('⚠️Note: This Medical Image Assistant is powered by AI from PreMedix. Please use the results responsibly and seek professional medical advice if needed.')
+
 # Header Section
-# st.markdown("""
-# <div style="text-align: center;">
-#     <h1 style="font-size: 60px; color: #4A90E2;">🩺 <b>AI Medical Image Assistant</b></h1>
-#     <h3 style="color: #7F8C8D;">Analyze Medical Images with AI-Powered Insights</h3>
-# </div>
-# <hr style='border: 2px solid #4A90E2; width: 60%; margin: auto;'>
-# """, unsafe_allow_html=True)
 st.header('🩻 Medical Image Assistant', anchor='medical-image-assistant', divider='rainbow')
 with st.expander('What is Medical Image Assistant?'):
     st.write('The Medical Image Assistant is a Google AI based tool that analyzes and provides detailed insights, observations, recommendations, and treatment suggestions based on uploaded medical images such as X-rays, ultrasounds, and more. It aims to assist in understanding potential conditions but is not a replacement for professional medical diagnosis; always consult a healthcare professional for an accurate assessment and treatment plan."')
@@ -43,14 +37,6 @@ uploaded_files = st.file_uploader(
     type=["png", "jpg", "jpeg"], 
     accept_multiple_files=True)
 
-# if uploaded_files:
-#     st.markdown("<h3>🖼️ Uploaded Images</h3>", unsafe_allow_html=True)
-#     for uploaded_file in uploaded_files:
-#         try:
-#             img = Image.open(uploaded_file)
-#             st.image(img, caption=f"Uploaded: {uploaded_file.name}", use_column_width=True)
-#         except Exception as e:
-#             st.error(f"⚠️ Error loading image {uploaded_file.name}: {e}")
 if uploaded_files:
     for uploaded_file in uploaded_files:
         # Set a specific width for the image display
@@ -66,14 +52,13 @@ if uploaded_files:
 
     # Analyze Button
     if st.button("🔍 Analyze Images"):
-        st.markdown("⏳ **Analyzing images... Please wait.**")
-        analysis_reports = []
-
-        for uploaded_file in uploaded_files:
-                image_data = uploaded_file.getvalue()
+        with st.spinner("⏳ Analyzing... Please wait. This may take a few seconds."):
+             analysis_reports = []
+             for uploaded_file in uploaded_files:
+                  image_data = uploaded_file.getvalue()
     
                 # Prepare the analysis prompt
-                analysis_prompt = f"""
+        analysis_prompt = f"""
                     You are a medical AI expert. Analyze the following medical image and additional information.
                     Additional Details: {additional_info or "No additional information provided."}
     
@@ -86,13 +71,13 @@ if uploaded_files:
                     """
     
                 # Generate AI content
-                response = model.generate_content(
+        response = model.generate_content(
                     [{"mime_type": "image/jpeg", "data": image_data},analysis_prompt],
                 )
     
-                if response and response.text:
+        if response and response.text:
                     analysis_reports.append({"name": uploaded_file.name, "report": response.text})
-                else:
+        else:
                     analysis_reports.append({"name": uploaded_file.name, "report": "Error: No response from AI model."})
             
         # Display Reports
@@ -103,23 +88,28 @@ if uploaded_files:
                 st.write(report["report"])
                 st.markdown("<hr>", unsafe_allow_html=True)
 
-# Sidebar FAQs
-st.sidebar.markdown("<h2>📖 FAQs</h2>", unsafe_allow_html=True)
-st.sidebar.markdown("""
-<h4>1️⃣ What types of images can I upload?</h4>
-<ul>
-    <li>You can upload medical images such as X-rays, Ultrasound, CT scans, or MRI images in PNG, JPG, or JPEG format.</li>
-</ul>
-<h4>2️⃣ How accurate is the analysis?</h4>
-<ul>
-    <li>The analysis is AI-generated and provides general insights. It should not replace professional medical consultation.</li>
-</ul>
-<h4>3️⃣ Is this analysis confidential?</h4>
-<ul>
-    <li>Yes, the uploaded images are processed only for generating analysis and are not stored.</li>
-</ul>
-<h4>4️⃣ What additional information can I provide?</h4>
-<ul>
-    <li>Details like patient age, gender, symptoms, or prior medical history can improve the analysis quality.</li>
-</ul>
-""", unsafe_allow_html=True)
+# FAQ Section
+st.markdown("<br><br>", unsafe_allow_html=True)
+
+with st.container(border=True):
+    st.header("🔧 AI FAQs")  
+    faqs_system = {  
+        "What types of medical images can I upload?":  
+        "You can upload medical images such as X-rays, Ultrasound, CT scans, or MRI images in PNG, JPG, or JPEG format for AI-based analysis.",  
+
+        "How accurate is the AI’s analysis?":  
+        "The AI provides general insights based on the uploaded images. While it helps in preliminary understanding, it is not a replacement for professional medical evaluation.",  
+
+        "Is my uploaded medical image stored or shared?":  
+        "No, the images are processed only for generating the analysis and are not stored, ensuring data confidentiality and privacy.",  
+
+        "What details can improve the analysis quality?":  
+        "Providing patient details like age, gender, symptoms, or prior medical history can help enhance the accuracy of the AI-generated insights.",  
+
+        "Can this AI provide a final diagnosis?":  
+        "No, this AI is designed to assist in medical image interpretation, but only a certified medical professional can provide an official diagnosis."  
+    }  
+
+    for question, answer in faqs_system.items():  
+        with st.expander(f"**🔍 {question}**"):  
+            st.write(answer)  

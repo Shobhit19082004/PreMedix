@@ -28,4 +28,9 @@ faiss-cpu
 langchain_google_genai
 langchain
 langchain-community
-
+firebase-admin==6.1.0
+tensorflow-hub==0.12.0
+opencv-python-headless==4.7.0.72
+imbalanced-learn
+librosa
+plotly

@@ -1,3 +1,0 @@
-import streamlit as st
-
-st.header("Breast Cancer Prediction 👩🏻‍⚕️", divider="rainbow")

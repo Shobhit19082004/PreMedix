@@ -20,7 +20,7 @@ def generate_diet_plan(disease):
     try:
         prompt = f"""
         I am a healthcare assistant bot. A person has the following condition: {disease}.
-        Provide a one-day diet plan including breakfast, lunch, dinner, and snacks.
+        Provide a one-day diet plan including breakfast, lunch, dinner, and snacks in a table format.
         Ensure the plan is nutritious and supports recovery from the condition.
         """
         response = gemini_model.generate_content(prompt)
@@ -50,4 +50,29 @@ if st.button("Generate Diet Plan"):
         st.write(diet_plan)
     else:
         st.warning("⚠️ Please enter a health issue to generate a diet plan.")
+
+# FAQs Section
+st.markdown("<br><br>", unsafe_allow_html=True)
+with st.container(border=True):
+    st.header("🔧 AI FAQs")  
+    faqs_system = {  
+        "What is the AI Diet Planner?":  
+        "The AI Diet Planner is a smart tool that provides personalized meal plans based on your dietary preferences, health goals, and nutritional needs.",  
+
+        "How does the AI create a personalized diet plan?":  
+        "The AI analyzes your inputs such as age, weight, fitness goals, dietary restrictions, and health conditions to generate customized meal recommendations.",  
+
+        "Can I specify allergies or dietary restrictions?":  
+        "Yes, you can input any food allergies, intolerances, or dietary preferences (e.g., vegetarian, keto, gluten-free) to get a tailored meal plan.",  
+
+        "Does the AI provide calorie and nutrient breakdowns?":  
+        "Yes, each meal plan includes details on calories, macronutrients, and essential vitamins to help you maintain a balanced diet.",  
+
+        "Can I modify or update my meal preferences?":  
+        "Absolutely! You can update your preferences anytime, and the AI will adjust your meal plan accordingly."  
+    }  
+
+    for question, answer in faqs_system.items():  
+        with st.expander(f"**🔍 {question}**"):  
+            st.write(answer)  
 
